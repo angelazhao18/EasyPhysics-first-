@@ -474,3 +474,7 @@ const reviewFlashcards = [
     ]
   ]
 ];
+const reviewLessons = bonusUnits.map((_, index) => ({
+  concepts: reviewConcepts[index],
+  example: reviewExamples[index]
+}));
