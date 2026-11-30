@@ -255,10 +255,10 @@ function quizPage() {
 
 function cardPage() {
   const unit = units[unitIndex];
-  const card = unit.concepts[cardIndex];
+  const card = unit.flashcards[cardIndex];
   return heading("04 / FLASHCARDS", "Recall the essentials", "Choose a chapter, say each definition in your own words, then flip the card.") + unitPicker() + `
     <section class="panel study">
-      <p class="eyebrow">${unit.title} · Card ${cardIndex + 1} of ${unit.concepts.length}</p>
+      <p class="eyebrow">${unit.title} · Card ${cardIndex + 1} of ${unit.flashcards.length}</p>
       <div class="flashcard ${unit.theme}" aria-live="polite"><small>${revealed ? "DEFINITION" : "TERM"}</small><strong>${card[revealed ? 1 : 0]}</strong></div>
       <div class="actions card-actions"><button class="quiet" data-action="card-prev">← Previous</button><button class="btn" data-action="flip">${revealed ? "Show term" : "Reveal definition"}</button><button class="quiet" data-action="card-next">Next →</button></div>
     </section>`;
@@ -408,7 +408,7 @@ main.addEventListener("click", event => {
       break;
     case "card-next":
     case "card-prev":
-      const count = units[unitIndex].concepts.length;
+      const count = units[unitIndex].flashcards.length;
       cardIndex = (cardIndex + (action === "card-next" ? 1 : -1) + count) % count;
       revealed = false;
       break;
